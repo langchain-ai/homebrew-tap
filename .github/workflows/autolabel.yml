@@ -6,7 +6,7 @@ name: auto pr-pull
 # downstream re-checks provenance, so the guards
 # in the `verify` job below are the whole security boundary — only bump PRs
 # authored by langtions-bot, on a branch in this repo, touching only formulae
-# or the Open SWE Desktop cask are ever labelled. Anything else falls back to
+# or the Robin cask are ever labelled. Anything else falls back to
 # a human label.
 #
 # This workflow deliberately never checks out or executes the PR's code. It

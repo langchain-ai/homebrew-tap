@@ -27,7 +27,7 @@ brew "<package>"
 | Package | Type | Description |
 | ------- | ---- | ----------- |
 | `langsmith-cli` | formula | Agent-first CLI (`langsmith`) for [LangSmith](https://smith.langchain.com) resources. |
-| `open-swe-desktop` | cask | Desktop client for [Open SWE](https://github.com/langchain-ai/open-swe). |
+| `robin` | cask | Desktop client for [Robin](https://github.com/langchain-ai/open-swe). Formerly `open-swe-desktop`. |
 
 ## Maintaining
 
@@ -36,8 +36,8 @@ Packages (ghcr.io). To publish bottles for a formula, add the **`pr-pull`**
 label to its PR once `test-bot` is green; `langchain-actions-pr-bot` then
 commits the bottle block to `main` and uploads the bottles.
 
-**Releases of `open-swe-desktop` need no manual step.** Publishing a stable
-desktop release dispatches the `update Open SWE cask` workflow. Homebrew
+**Releases of `robin` need no manual step.** Publishing a stable
+desktop release dispatches the `update Robin cask` workflow. Homebrew
 `livecheck` finds the release and opens a same-repository bump PR. Once macOS CI
 validates the cask's style, online audit, and asset fetch, `auto pr-pull` applies
 the publish label and `brew pr-pull` lands the cask update without bottle
