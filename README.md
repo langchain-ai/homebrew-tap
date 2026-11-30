@@ -27,6 +27,7 @@ brew "<package>"
 | Package | Type | Description |
 | ------- | ---- | ----------- |
 | `langsmith-cli` | formula | Agent-first CLI (`langsmith`) for [LangSmith](https://smith.langchain.com) resources. |
+| `langsmith-mission-control` | cask | The `kubectl langsmith` plugin: installs [Mission Control](https://github.com/langchain-ai/langchain-mission-control) in a Kubernetes cluster and opens it, to install and watch self-hosted LangSmith. |
 | `open-swe-desktop` | cask | Desktop client for [Open SWE](https://github.com/langchain-ai/open-swe). |
 
 ## Maintaining
@@ -42,6 +43,13 @@ desktop release dispatches the `update Open SWE cask` workflow. Homebrew
 validates the cask's style, online audit, and asset fetch, `auto pr-pull` applies
 the publish label and `brew pr-pull` lands the cask update without bottle
 artifacts. Nightly releases are ignored by `livecheck`.
+
+**Releases of `langsmith-mission-control` take one label.** Tagging a release in
+`langchain-ai/langchain-mission-control` publishes the downloads as a release in
+this repository, then pushes the cask to a branch here and opens a **draft** pull
+request (it never pushes to `main`). Mark it ready, wait for `test-bot` to go
+green, and add the **`pr-pull`** label; a person with write access is enough,
+because `auto pr-pull` only labels `langtions-bot` PRs. The cask has no bottles.
 
 **Releases of `langsmith-cli` need no manual step.** Tagging a release there
 opens a bump PR here (its `bump-tap` job), and `auto pr-pull` applies the
