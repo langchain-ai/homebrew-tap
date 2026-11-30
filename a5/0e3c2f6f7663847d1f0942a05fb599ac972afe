@@ -1,0 +1,23 @@
+.github/scripts/package-bump-scope.cjs
+  s_fc6a33f768fae3::t_0f360798817aaf 3,9
+.github/scripts/package-bump-scope.test.cjs
+  s_fc6a33f768fae3::t_de136679f9d9c1 13-19
+README.md
+  s_fc6a33f768fae3::t_e5e3c3d787ef05 30,47-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a50e3c2f6f7663847d1f0942a05fb599ac972afe",
+  "prompts": {},
+  "sessions": {
+    "s_fc6a33f768fae3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_fc6a33f768fae3",
+        "model": "unknown"
+      },
+      "human_author": "gdibben <gethin.dibben@langchain.dev>"
+    }
+  }
+}
