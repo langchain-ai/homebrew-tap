@@ -20,15 +20,15 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          client-id: "Iv23liMFOFBcPTKFWi3S"
-          private-key: ${{ secrets.LANGCHAIN_ACTIONS_PR_BOT_PRIVATE_KEY }}
+          client-id: ${{ vars.LANGCHAIN_ACTIONS_PR_BOT_PUBLIC_APP_ID }}
+          private-key: ${{ secrets.LANGCHAIN_ACTIONS_PR_BOT_PUBLIC_PRIVATE_KEY }}
           repositories: homebrew-tap
 
       - name: Configure git
         uses: Homebrew/actions/git-user-config@61b401267256bb9c047d6d1481b176d5772a0ba7
         with:
           token: ${{ steps.app-token.outputs.token }}
-          username: langtions-bot[bot]
+          username: langtions-bot-public[bot]
 
       - name: Tap LangChain
         run: |
