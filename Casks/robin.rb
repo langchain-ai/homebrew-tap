@@ -1,4 +1,4 @@
-cask "open-swe-desktop" do
+cask "robin" do
   version "0.3.22"
   sha256 "40a93f52a508031d4d81f1e30878125675ab92acb72cc9ba5c6dbecada397184"
 
