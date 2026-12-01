@@ -29,6 +29,22 @@ brew "<package>"
 | `langsmith-cli` | formula | Agent-first CLI (`langsmith`) for [LangSmith](https://smith.langchain.com) resources. |
 | `robin` | cask | Desktop client for [Robin](https://github.com/langchain-ai/open-swe). Formerly `open-swe-desktop`. |
 
+### Upgrading from `open-swe-desktop`
+
+`robin` was renamed from `open-swe-desktop`. Homebrew keeps the old name as an
+alias and moves existing installs to `robin`, but [tap trust](https://docs.brew.sh/Tap-Trust)
+doesn't follow a rename. If you installed with
+`brew install --cask langchain-ai/tap/open-swe-desktop`, only the old cask is
+trusted, so trust the new one once and finish the move:
+
+```sh
+brew trust --cask langchain-ai/tap/robin
+brew migrate --cask open-swe-desktop
+```
+
+You don't need this if you trusted the whole tap (`brew trust langchain-ai/tap`).
+New installs use `brew install --cask langchain-ai/tap/robin`.
+
 ## Maintaining
 
 Formula bottles (prebuilt binaries) are built in CI and served from GitHub
