@@ -1,6 +1,6 @@
 cask "open-swe-desktop" do
-  version "0.3.21"
-  sha256 "869e388898797708d1eaba2c0f0deaba6b542eb0ccc5e7ce425947b9fe2703f9"
+  version "0.3.22"
+  sha256 "40a93f52a508031d4d81f1e30878125675ab92acb72cc9ba5c6dbecada397184"
 
   url "https://github.com/langchain-ai/open-swe/releases/download/desktop-v#{version}/Robin-#{version}-arm64-mac.dmg"
   name "Robin"
