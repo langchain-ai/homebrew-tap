@@ -1,0 +1,19 @@
+Casks/langsmith-mission-control.rb
+  s_6ac1f2310a72d9::t_d7e491e4485ac0 27,36-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "201925cc5ed71a5c650408e2ae74cf06642a51dd",
+  "prompts": {},
+  "sessions": {
+    "s_6ac1f2310a72d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_6ac1f2310a72d9",
+        "model": "unknown"
+      },
+      "human_author": "gdibben <gethin.dibben@langchain.dev>"
+    }
+  }
+}
