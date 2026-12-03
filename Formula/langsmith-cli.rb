@@ -1,18 +1,18 @@
 class LangsmithCli < Formula
   desc "Agent-first CLI for querying and managing LangSmith resources"
   homepage "https://github.com/langchain-ai/langsmith-cli"
-  url "https://github.com/langchain-ai/langsmith-cli/archive/refs/tags/v0.5.1.tar.gz"
-  sha256 "e1e6ecf23920750ec200274d6a4c5bebe1c6924e1bfa5d990cd60bf1f9f7675d"
+  url "https://github.com/langchain-ai/langsmith-cli/archive/refs/tags/v0.6.0.tar.gz"
+  sha256 "156849dafd59a401fa3575f7bd652caf818c77c4562ee57d97527ebf7fc3be19"
   license "MIT"
   head "https://github.com/langchain-ai/langsmith-cli.git", branch: "main"
 
   bottle do
     root_url "https://ghcr.io/v2/langchain-ai/tap"
-    manifest_sha256 "ad205f3999a9fd155f1543d3a578ca5cf00e431b6d21b85cafd7268dbd83f062"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5cbc23c1257642987b0c091e928b18f7e5db1b92e7df930583feee7e22f2b919"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ee6ec883601ab86ea6cae24fcf34f1c16253b8975d17c7968178683fde841cf2"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "5dd9a0a8402c74137c0f8ff3d8f9185b4cb6c6543953809dc70ab2ead1332a69"
-    sha256 cellar: :any,                 x86_64_linux:  "e2dcb1c31028c997992b23d29c9b6f01377e2e07f3613905105bb0c81c8ad74b"
+    manifest_sha256 "b711264850480b22566ae4067a1e1213904d5b8298d7927aa89d26ab18dab5bd"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "c1be623b513e71ca93f85ee773bca9dc7e99afee9749169284dfbe5d5e983687"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "27eb1d81818086543e66b815d9d444b273dcd5f633597fa14af5d7a7e51f3c5d"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "477509f732dc88dc1c9669400b18a01ea98bccb6137a16cd14cf86ce81f284d1"
+    sha256 cellar: :any,                 x86_64_linux:  "7710d4cf07c5897b6b472e42c58c12b43884a3559ac917b0afee6577bd468d9c"
   end
 
   depends_on "go" => :build

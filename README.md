@@ -28,7 +28,25 @@ brew "<package>"
 | ------- | ---- | ----------- |
 | `langsmith-cli` | formula | Agent-first CLI (`langsmith`) for [LangSmith](https://smith.langchain.com) resources. |
 | `langsmith-mission-control` | cask | The `kubectl langsmith` plugin: installs [Mission Control](https://github.com/langchain-ai/langchain-mission-control) in a Kubernetes cluster and opens it, to install and watch self-hosted LangSmith. |
-| `open-swe-desktop` | cask | Desktop client for [Open SWE](https://github.com/langchain-ai/open-swe). |
+| `robin` | cask | Desktop client for [Robin](https://github.com/langchain-ai/open-swe). Formerly `open-swe-desktop`. |
+
+### Upgrading from `open-swe-desktop`
+
+`robin` was renamed from `open-swe-desktop`. Homebrew keeps the old name as a
+former name and moves existing installs to `robin`, but [tap trust](https://docs.brew.sh/Tap-Trust)
+doesn't follow a rename. If you installed with
+`brew install --cask langchain-ai/tap/open-swe-desktop`, only the old cask is
+trusted, so trust the new one once and finish the move:
+
+```sh
+brew trust --cask langchain-ai/tap/robin
+brew update
+brew migrate --cask langchain-ai/tap/open-swe-desktop
+```
+
+You don't need this if you trusted the whole tap (`brew trust langchain-ai/tap`).
+New installs use `brew install --cask langchain-ai/tap/robin`; in a `Brewfile`,
+use `cask "langchain-ai/tap/robin"`.
 
 ## Maintaining
 
@@ -37,8 +55,8 @@ Packages (ghcr.io). To publish bottles for a formula, add the **`pr-pull`**
 label to its PR once `test-bot` is green; `langchain-actions-pr-bot` then
 commits the bottle block to `main` and uploads the bottles.
 
-**Releases of `open-swe-desktop` need no manual step.** Publishing a stable
-desktop release dispatches the `update Open SWE cask` workflow. Homebrew
+**Releases of `robin` need no manual step.** Publishing a stable
+desktop release dispatches the `update Robin cask` workflow. Homebrew
 `livecheck` finds the release and opens a same-repository bump PR. Once macOS CI
 validates the cask's style, online audit, and asset fetch, `auto pr-pull` applies
 the publish label and `brew pr-pull` lands the cask update without bottle

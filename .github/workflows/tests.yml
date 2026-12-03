@@ -66,22 +66,22 @@ jobs:
               pull_number: context.issue.number,
               per_page: 100,
             });
-            core.setOutput('open-swe-desktop', files.some((file) => file.filename === 'Casks/open-swe-desktop.rb'));
+            core.setOutput('robin', files.some((file) => file.filename === 'Casks/robin.rb'));
 
-      - name: Validate Open SWE Desktop cask
-        if: steps.changed-casks.outputs.open-swe-desktop == 'true'
+      - name: Validate Robin cask
+        if: steps.changed-casks.outputs.robin == 'true'
         run: |
-          brew style --cask langchain-ai/tap/open-swe-desktop
-          brew audit --cask --online langchain-ai/tap/open-swe-desktop
-          brew fetch --force langchain-ai/tap/open-swe-desktop
+          brew style --cask langchain-ai/tap/robin
+          brew audit --cask --online langchain-ai/tap/robin
+          brew fetch --force langchain-ai/tap/robin
 
       # Audit and fetch never open the DMG, so a bump whose app or binary paths
       # no longer match the release (as when Open SWE.app became Robin.app)
       # would pass them and auto-land. Install it and run every linked command.
-      - name: Install Open SWE Desktop cask
-        if: steps.changed-casks.outputs.open-swe-desktop == 'true'
+      - name: Install Robin cask
+        if: steps.changed-casks.outputs.robin == 'true'
         run: |
-          cask=langchain-ai/tap/open-swe-desktop
+          cask=langchain-ai/tap/robin
           brew install --cask "$cask"
           info="$(brew info --cask --json=v2 "$cask")"
           version="$(jq -r '.casks[0].version' <<<"$info")"

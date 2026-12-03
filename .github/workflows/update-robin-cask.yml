@@ -1,15 +1,16 @@
-name: update Open SWE cask
+name: update Robin cask
 
 on:
   repository_dispatch:
     types:
       - open-swe-desktop-release
+      - robin-desktop-release
   workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: update-open-swe-cask
+  group: update-robin-cask
   cancel-in-progress: false
 
 jobs:
@@ -35,9 +36,9 @@ jobs:
           brew tap langchain-ai/tap
           brew trust --tap langchain-ai/tap
 
-      - name: Bump Open SWE Desktop
+      - name: Bump Robin
         uses: Homebrew/actions/bump-packages@61b401267256bb9c047d6d1481b176d5772a0ba7
         with:
           token: ${{ steps.app-token.outputs.token }}
-          casks: langchain-ai/tap/open-swe-desktop
+          casks: langchain-ai/tap/robin
           fork: false
