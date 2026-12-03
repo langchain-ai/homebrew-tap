@@ -1,0 +1,25 @@
+.github/scripts/check-mission-control-cask.sh
+  s_c1e3141c8fd08b::t_a19cba0f17e62c 1-39
+.github/workflows/autolabel.yml
+  s_c1e3141c8fd08b::t_8fedd094c7c3af 8-13
+.github/workflows/tests.yml
+  s_c1e3141c8fd08b::t_a4e0ee1d5e4d39 70,97-128
+README.md
+  s_c1e3141c8fd08b::t_1329b3917b803f 70-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f0281dfe7a9df28fcd90c36c651021aad6b2f92c",
+  "prompts": {},
+  "sessions": {
+    "s_c1e3141c8fd08b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_c1e3141c8fd08b",
+        "model": "unknown"
+      },
+      "human_author": "gdibben <gethin.dibben@langchain.dev>"
+    }
+  }
+}
