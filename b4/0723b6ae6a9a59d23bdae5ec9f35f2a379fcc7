@@ -1,0 +1,35 @@
+.github/scripts/package-bump-scope.cjs
+  s_e41526c55cf8f3::t_2c930654b85594 2,8
+.github/scripts/package-bump-scope.test.cjs
+  s_e41526c55cf8f3::t_24630e031970ad 9-10,22-23
+.github/workflows/autolabel.yml
+  s_e41526c55cf8f3::t_bdd9bfa521a818 9
+.github/workflows/tests.yml
+  s_e41526c55cf8f3::t_2cff30bbd15315 69,71-72,74-76,81-82,84
+.github/workflows/update-robin-cask.yml
+  s_e41526c55cf8f3::t_e729d85061d51e 1,7,13,39,43
+Casks/robin.rb
+  s_e41526c55cf8f3::t_2fa919a8c6f205 1-3
+Formula/langsmith-cli.rb
+  s_e41526c55cf8f3::t_4270ad6c3ef74f 4-5,11-15
+README.md
+  s_e41526c55cf8f3::t_930f6d7793c1c9 31-49,58-59
+cask_renames.json
+  s_e41526c55cf8f3::t_2d3ce0f7ebbf30 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b40723b6ae6a9a59d23bdae5ec9f35f2a379fcc7",
+  "prompts": {},
+  "sessions": {
+    "s_e41526c55cf8f3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_e41526c55cf8f3",
+        "model": "unknown"
+      },
+      "human_author": "gdibben <gethin.dibben@langchain.dev>"
+    }
+  }
+}
