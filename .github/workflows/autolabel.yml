@@ -5,9 +5,12 @@ name: auto pr-pull
 # cask updates directly and publishes formula bottle artifacts to ghcr. Nothing
 # downstream re-checks provenance, so the guards
 # in the `verify` job below are the whole security boundary — only bump PRs
-# authored by langtions-bot, on a branch in this repo, touching only formulae
-# or the Robin cask are ever labelled. Anything else falls back to
-# a human label.
+# authored by langtions-bot, on a branch in this repo, touching only formulae,
+# the Robin cask or the Mission Control cask are ever labelled. Anything else
+# falls back to a human label. A person opens the Mission Control cask PR today,
+# so it is labelled by hand; if its release ever opens it as langtions-bot it
+# would be labelled automatically, which is why tests.yml installs that cask and
+# checks all of its downloads before test-bot can go green.
 #
 # This workflow deliberately never checks out or executes the PR's code. It
 # runs in the base-repo context with a token that can write to the repo, so
