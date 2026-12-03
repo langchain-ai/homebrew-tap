@@ -67,6 +67,7 @@ jobs:
               per_page: 100,
             });
             core.setOutput('robin', files.some((file) => file.filename === 'Casks/robin.rb'));
+            core.setOutput('mission_control', files.some((file) => file.filename === 'Casks/langsmith-mission-control.rb'));
 
       - name: Validate Robin cask
         if: steps.changed-casks.outputs.robin == 'true'
@@ -90,6 +91,38 @@ jobs:
           for command in $commands; do
             echo "$command --version"
             test "$("$command" --version)" = "$version"
+          done
+          brew uninstall --cask "$cask"
+
+      # The same checks for the Mission Control cask. `pr-pull` publishes a PR that changes only this file once test-bot is green,
+      # and the tap-syntax step above never opens a cask, so without these a wrong sha256, URL or binary name would go green.
+      - name: Validate Mission Control cask
+        if: steps.changed-casks.outputs.mission_control == 'true'
+        run: |
+          brew style --cask langchain-ai/tap/langsmith-mission-control
+          brew audit --cask --online langchain-ai/tap/langsmith-mission-control
+          brew fetch --force langchain-ai/tap/langsmith-mission-control
+
+      # fetch only downloads this runner's archive (all macOS runners here are Apple Silicon), so compare all four downloads
+      # (macOS and Linux, arm64 and amd64) with the checksums file published with the release.
+      - name: Check every Mission Control download against the release checksums
+        if: steps.changed-casks.outputs.mission_control == 'true'
+        run: .github/scripts/check-mission-control-cask.sh Casks/langsmith-mission-control.rb
+
+      # Install it and run the linked command. The binary prints `kubectl-langsmith <version> (...)` for `version`, not just the
+      # version, so this does not use the exact-match check Robin's step does.
+      - name: Install Mission Control cask
+        if: steps.changed-casks.outputs.mission_control == 'true'
+        run: |
+          cask=langchain-ai/tap/langsmith-mission-control
+          brew install --cask "$cask"
+          info="$(brew info --cask --json=v2 "$cask")"
+          version="$(jq -r '.casks[0].version' <<<"$info")"
+          commands="$(jq -r '.casks[0].artifacts[] | select(has("binary")) | .target' <<<"$info")"
+          test -n "$commands"
+          for command in $commands; do
+            echo "$command version"
+            "$command" version | grep -F "kubectl-langsmith $version"
           done
           brew uninstall --cask "$cask"
 

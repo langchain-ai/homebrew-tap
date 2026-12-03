@@ -67,7 +67,10 @@ artifacts. Nightly releases are ignored by `livecheck`.
 this repository, then pushes the cask to a branch here and opens a **draft** pull
 request (it never pushes to `main`). Mark it ready, wait for `test-bot` to go
 green, and add the **`pr-pull`** label; a person with write access is enough,
-because `auto pr-pull` only labels `langtions-bot` PRs. The cask has no bottles.
+because `auto pr-pull` only labels `langtions-bot` PRs. `test-bot` checks this
+cask for real: style, online audit, fetch, an install that runs
+`kubectl-langsmith version`, and all four downloads against the release's
+checksums file. The cask has no bottles.
 
 **Releases of `langsmith-cli` need no manual step.** Tagging a release there
 opens a bump PR here (its `bump-tap` job), and `auto pr-pull` applies the
