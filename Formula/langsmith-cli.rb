@@ -8,11 +8,11 @@ class LangsmithCli < Formula
 
   bottle do
     root_url "https://ghcr.io/v2/langchain-ai/tap"
-    manifest_sha256 "74337f21a1e2a6b41fffdcf8b3adca6b4641217fcd953aed638e4072d9be1084"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "b005973f5a4edfd9808a749b1317d9692b77257615079609b2366fb1a61880e4"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "7c00c7b58f5ab65db0c49640c8853510f1693923e634c4f3c8cc97de9d318db4"
-    sha256 cellar: :any_skip_relocation, arm64_linux:   "f8e4c2aefc054fcbc115ea08d640907459f0c4a201ee7173174eca7e84de243b"
-    sha256 cellar: :any,                 x86_64_linux:  "6fdcb94cfd42aac3edbd5b36ca2ce97802b4e12437dfecd25ff03c1c12f7d490"
+    manifest_sha256 "8a053487db729423f332c5d256248e7a9a72ac8c48b2b848cc627ea98a543cd7"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "5784c4f6772f30834097060b537eca9a8dff2a990ed51133f0bd6237de2e91a9"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "0c601294014222ee98ae9ffcd59208de4d4273cc8dc2f1a723201c59f94c2580"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "98cd0b275b3dd84975ba5e14858034dd2384daaebab2172dfe9af076e82008f1"
+    sha256 cellar: :any,                 x86_64_linux:  "3f77607beffd03c55caf465c40ba452ca83d8e22c82bc16a5d5c945f0df6c198"
   end
 
   depends_on "go" => :build
