@@ -1,8 +1,8 @@
 class LangsmithCli < Formula
   desc "Agent-first CLI for querying and managing LangSmith resources"
   homepage "https://github.com/langchain-ai/langsmith-cli"
-  url "https://github.com/langchain-ai/langsmith-cli/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "29b8fd36b2a4f5de3f2195ba16259053110ef82f993420f88c50b1a907359dde"
+  url "https://github.com/langchain-ai/langsmith-cli/archive/refs/tags/v0.9.0.tar.gz"
+  sha256 "37ac6366684eedc709fe0b13d76aa91333181cd2f66326a70dbea6a87c06a17c"
   license "MIT"
   head "https://github.com/langchain-ai/langsmith-cli.git", branch: "main"
 
