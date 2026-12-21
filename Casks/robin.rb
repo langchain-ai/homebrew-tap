@@ -1,6 +1,6 @@
 cask "robin" do
-  version "0.3.28"
-  sha256 "5fc8b710c5a25e8e384691447ec0e7767d8418371a0bfade8c32c3d56d004025"
+  version "0.3.29"
+  sha256 "fcb9e62c65e89e9de2f7009183625979d8eaa5cdbdf6bb02bb50052158b7d754"
 
   url "https://github.com/langchain-ai/open-swe/releases/download/desktop-v#{version}/Robin-#{version}-arm64-mac.dmg"
   name "Robin"
